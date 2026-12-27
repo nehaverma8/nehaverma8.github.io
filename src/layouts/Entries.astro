@@ -1,0 +1,16 @@
+---
+const { items } = Astro.props;
+---
+<ul class="entries">
+  {items.map((item) => (
+    <li>
+      <a href={item.href}>
+        <span>{item.title}</span>
+        <span class="line" aria-hidden="true"></span>
+        {item.date
+          ? <time class="note" datetime={item.date.toISOString().slice(0, 10)}>{item.date.toISOString().slice(0, 10).replaceAll('-', '.')}</time>
+          : item.note && <span class="note status">{item.note}</span>}
+      </a>
+    </li>
+  ))}
+</ul>
