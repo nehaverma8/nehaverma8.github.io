@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/literata';
+const { title, description = 'Musings and projects by Neha.' } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  ['/musings/', 'Musings'],
+  ['/projects/', 'Projects'],
+  ['/about/', 'About'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='%231f6b52'/></svg>" />
+    <title>{title ? `${title} | Neha` : 'Neha'}</title>
+  </head>
+  <body>
+    <header>
+      <a class="name" href="/">Neha</a>
+      <nav aria-label="Main">
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer><a href="https://github.com/nehaverma8">GitHub</a></footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #fbfcfb;
+    --ink: #18241f;
+    --quiet: #5a6a63;
+    --rule: #d6dfda;
+    --accent: #1f6b52;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #121917;
+      --ink: #e4ebe7;
+      --quiet: #9aaaa3;
+      --rule: #2b3833;
+      --accent: #7fcdb0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 44rem;
+    min-height: 100vh;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.125rem/1.65 'Literata Variable', Georgia, serif;
+  }
+  a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding: 2rem 0;
+  }
+  .name { color: var(--ink); font-weight: 650; text-decoration: none; }
+  nav { display: flex; gap: 1.25rem; font-size: 1rem; }
+  nav a { padding: 0.4rem 0; text-decoration: none; }
+  nav a:hover, nav a[aria-current] { text-decoration: underline; }
+  main { flex: 1; padding: 2.5rem 0 4rem; }
+  footer { padding: 1.5rem 0 2.5rem; font-size: 1rem; }
+  h1 { margin: 0 0 1.5rem; font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.2; font-weight: 550; letter-spacing: -0.015em; text-wrap: balance; }
+  h2 { margin: 3.5rem 0 0.75rem; font-size: 1.35rem; line-height: 1.3; font-weight: 600; }
+  p { margin: 0 0 1.2rem; }
+  img { max-width: 100%; height: auto; }
+  pre { overflow-x: auto; }
+  time, .status { color: var(--quiet); font-size: 1rem; }
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entries li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1rem; align-items: baseline; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+  .project { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+  .project h2 { margin: 0 0 0.25rem; }
+  .project .status { margin: 0 0 0.75rem; }
+  .project > :last-child { margin-bottom: 0; }
+  @media (max-width: 32rem) {
+    body { font-size: 1.0625rem; }
+    .entries li { grid-template-columns: 1fr; }
+  }
+</style>
