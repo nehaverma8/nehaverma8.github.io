@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { longDate } from '../../dates';
+export async function getStaticPaths() {
+  return (await getCollection('musings')).map((m) => ({ params: { id: m.id }, props: { m } }));
+}
+const { m } = Astro.props;
+const { Content } = await render(m);
+---
+<Base title={m.data.title}>
+  <article>
+    <time datetime={m.data.date.toISOString().slice(0, 10)}>{longDate(m.data.date)}</time>
+    <h1>{m.data.title}</h1>
+    <Content />
+  </article>
+</Base>
