@@ -28,3 +28,5 @@ Create a file in `projects/` with a `title`. `status`, `link` and `order` are op
 - Colors and type: `src/layouts/Base.astro`
 
 This repository is public, so keep unfinished drafts somewhere else.
+
+The look is inspired by [Chiri](https://github.com/the3ash/astro-chiri), an MIT-licensed Astro theme.
