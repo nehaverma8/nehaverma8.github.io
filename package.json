@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
-    "@fontsource-variable/literata": "^6.0.1",
     "@fontsource/besley": "^6.0.0",
     "astro": "^7.5.3"
   }
