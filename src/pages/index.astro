@@ -7,7 +7,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 <Base>
   <h1>Hi, I'm Neha.</h1>
-  <p>This is where I keep <em>my musings</em> and the projects I'm building.</p>
+  <p>I'm an engineering leader working on <em>how businesses talk to people</em>, most recently over SMS and WhatsApp. This is where I keep my musings and the projects I'm building.</p>
 
   <h2>Latest musings</h2>
   <Entries items={musings.map((m) => ({ href: `/musings/${m.id}/`, title: m.data.title, date: m.data.date }))} />
